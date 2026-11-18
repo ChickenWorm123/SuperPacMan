@@ -127,6 +127,7 @@ public class SuperPacMan_Maze {
         grid[midR][midC + 1] = gp;
         grid[midR][midC + 2] = go;
         grid[midR - 1][midC] = '-';
+        grid[midR - 2][midC] = '-';
     }
 
     private void addSides(int midR) {
