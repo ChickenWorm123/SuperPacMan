@@ -130,9 +130,9 @@ public class SuperPacMan_Maze {
     }
 
     private void addSides(int midR) {
-        grid[midR][0] = e;
+        grid[midR][0] = t;
         grid[midR][1] = e;
-        grid[midR][c - 1] = e;
+        grid[midR][c - 1] = t;
         grid[midR][c - 2] = e;
     }
 
@@ -170,12 +170,12 @@ public class SuperPacMan_Maze {
                     if (grid[i][l+1] != w)
                     {
                         grid[i][l+1] = t;
-                        grid[i][c-l+1-1] = t;
+                        grid[i][c-l-1-1] = t;
                     }
                     if (grid[i][l-1] != w)
                     {
                         grid[i][l-1] = t;
-                        grid[i][c-l-1-1] = t;
+                        grid[i][c-l+1-1] = t;
                     }
                     return;
                 }
@@ -184,7 +184,7 @@ public class SuperPacMan_Maze {
     }
     private void placeKeys()
     {
-        while (!checkKey())
+        while (checkKey() < 2)
         {
             int row = (int)(Math.random()*28)+1;
             int col = (int)(Math.random()*15)+1;
@@ -193,7 +193,7 @@ public class SuperPacMan_Maze {
                 grid[row][col] = k;
             }
         }
-        while (!check2Key())
+        while (check2Key() < 2)
         {
             int row = (int)(Math.random()*28)+1;
             int col = (int)(Math.random()*15)+16;
@@ -211,28 +211,28 @@ public class SuperPacMan_Maze {
     {
         return c;
     }
-    private boolean checkKey()
+    private int checkKey()
     {
-        boolean check = false;
+        int check = 0;
         for (int i = 0; i < r; i++)
         {
             for (int l = 0; l < c/2; l++)
             {
                 if (grid[i][l] == k)
-                    check = true;
+                    check++;
             }
         }
         return check;
     }
-    private boolean check2Key()
+    private int check2Key()
     {
-        boolean check = false;
+        int check = 0;
         for (int i = 0; i < r; i++)
         {
             for (int l = c/2 + 1; l < c-1;l++)
             {
                 if (grid[i][l] == k)
-                    check = true;
+                    check++;
             }
         }
         return check;
