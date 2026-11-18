@@ -27,19 +27,98 @@ public class Animation extends JPanel implements Runnable
                 if(structure.getGrid()[i][y]=='0'){
                     window.fillRect((y)*48, (i)*48,48,48);
                 }
+                if(structure.getGrid()[i][y]=='p'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("PacMan.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
                 if(structure.getGrid()[i][y]=='w'){
                     window.setColor(Color.PINK);
                     window.fillRect((y)*48,(i)*48,48,48);
                 }
-                if(structure.getGrid()[i][y]=='g'){
+                if(structure.getGrid()[i][y]=='q'){
                     window.setColor(Color.ORANGE);
                     Graphics2D g2 = (Graphics2D) window;
                     Image img1 = Toolkit.getDefaultToolkit().getImage("OrangeGhost.png"); /*the image cannot be in the SRC folder*/
                     g2.drawImage(img1, (y)*48 , (i)*48 , 40 , 60 , this);
                 }
+                if(structure.getGrid()[i][y]=='l') {
+                    window.setColor(Color.PINK);
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("PinkGhost.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='g') {
+                    window.setColor(Color.RED);
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("RedGhost.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='c') {
+                    window.setColor(Color.BLUE);
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("BLueGhost.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
                 if(structure.getGrid()[i][y]=='.'){
                     window.setColor(Color.YELLOW);
                     window.fillOval(y*48+7,i*48+7,25,25);
+                }
+                if(structure.getGrid()[i][y]=='k'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Key.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+
+                }
+                if(structure.getGrid()[i][y]=='0'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Apple.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='1'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Bananna.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='2'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Cherry.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='3'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Orange.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='4'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Strawberry.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='5'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Cake.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='6'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Pretzel.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='7'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Diamond.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='8'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("Clover.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                }
+                if(structure.getGrid()[i][y]=='9'){
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("HeartGem.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
                 }
                 window.setColor(Color.BLUE);
 
@@ -56,13 +135,7 @@ public class Animation extends JPanel implements Runnable
 
 
 
-        //window.setColor(Color.yellow);
 
-        //window.fillOval(300,400,50,50);
-        //int[] x2points={325,375,375};
-        //int[] y2points={425,435,415};
-        //window.setColor(Color.WHITE);
-        //window.fillPolygon(x2points,y2points,3);
 
 /*
         window.setColor(Color.RED);
