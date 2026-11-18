@@ -12,7 +12,10 @@ public class SuperPacMan_Maze {
     private static final char s = 'S';
     private static final char e = 's';
     private static final char pm = 'p';
-    private static final char g = 'g';
+    private static final char gr = 'g';
+    private static final char go = 'q';
+    private static final char gc = 'c';
+    private static final char gp = 'l';
     private static final char t = 'w';
     private static final char k = 'k';
 
@@ -119,10 +122,10 @@ public class SuperPacMan_Maze {
         }
 
         grid[midR][midC] = e;
-        grid[midR][midC - 2] = g;
-        grid[midR][midC - 1] = g;
-        grid[midR][midC + 1] = g;
-        grid[midR][midC + 2] = g;
+        grid[midR][midC - 2] = gc;
+        grid[midR][midC - 1] = gr;
+        grid[midR][midC + 1] = gp;
+        grid[midR][midC + 2] = go;
         grid[midR - 1][midC] = '-';
     }
 
