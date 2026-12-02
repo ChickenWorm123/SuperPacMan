@@ -4,10 +4,22 @@ public class Entity extends Canvas {
     private int x,y,speed;
 
     public Entity(int xx, int yy, int sspeed){
-        xx=x;
-        yy=y;
-        sspeed=speed;
+        x=xx;
+        y=yy;
+        speed = sspeed;
 
+    }
+    public Entity()
+    {
+        x = 48;
+        y = 48;
+        speed = 1;
+    }
+    public Entity(int xx, int yy)
+    {
+        x = xx;
+        y = yy;
+        speed = 1;
     }
 
     public int getX(){
@@ -30,7 +42,9 @@ public class Entity extends Canvas {
     }
 
     public boolean intersects(Entity other){
-        return  true;
+        Rectangle a = new Rectangle(getX(), getY());
+        Rectangle b = new Rectangle(other.getX(), other.getY());
+        return a.intersects(b);
     }
 
 

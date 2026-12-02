@@ -2,19 +2,23 @@ import java.awt.Graphics;
 import java.awt.Color;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
 
-
-public class Animation extends JPanel implements Runnable
+public class Animation extends JPanel implements Runnable, KeyListener
 {
-    //private char KeyEvent;
     SuperPacMan_Maze structure= new SuperPacMan_Maze();
-
-	public Animation()
+    private boolean[] keys;
+    private Pacman a;
+    public Animation()
 	{
 		setBackground(Color.WHITE);
-
-		new Thread(this).start();
+        keys = new boolean[5];
+        a = new Pacman(15*48,19*48,24);
+        addKeyListener( this );
+        setFocusable( true );
+        new Thread(this).start();
 	}
 
 	public void paint( Graphics window )
@@ -26,13 +30,8 @@ public class Animation extends JPanel implements Runnable
 
         for(int i=0; i<structure.getR(); i+=1){
             for(int y=0; y<structure.getC(); y+=1){
-                if(structure.getGrid()[i][y]=='H'){
-                    window.fillRect((y)*48, (i)*48,48,48);
-                }
-                if(structure.getGrid()[i][y]=='p'){
-                    Graphics2D g2 = (Graphics2D) window;
-                    Image img1 = Toolkit.getDefaultToolkit().getImage("PacMan.png"); /*the image cannot be in the SRC folder*/
-                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
+                if(structure.getGrid()[i][y]=='H') {
+                    window.fillRect((y) * 48, (i) * 48, 48, 48);
                 }
                 if(structure.getGrid()[i][y]=='w'){
                     window.setColor(Color.PINK);
@@ -130,7 +129,103 @@ public class Animation extends JPanel implements Runnable
 
         }
 
+        if(keys[0])
+        {
+            //what do you do here?
 
+        }
+        // left arrow is pressed
+        if(keys[1] && structure.getGrid()[(a.getX()/48)-1][a.getY()] == '.')
+        {
+            //move the paddle left
+            a.moveLeft();
+            keys[1] = false;
+        }
+        // right arrow is pressed
+        if(keys[2])
+        {
+            a.moveRight();
+            //move the paddle right
+            keys[2] = false;
+        }
+        if(keys[3])
+        {
+            a.moveUp();
+            keys[3] = false;
+        }
+        if(keys[4])
+        {
+            a.moveDOwn();
+            keys[4] = false;
+        }
+        //step 1 - draw a Paddle
+
+                    Graphics2D g2 = (Graphics2D) window;
+                    Image img1 = Toolkit.getDefaultToolkit().getImage("PacMan.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img1, a.getX(),a.getY(), 40, 40, this);
+
+        //step 2 - draw a Ball
+
+
+        //step 3 -draw the bricks
+
+
+        //step 4 - GAME LOGIC
+        //add logic to see if the ball hits the paddle
+        //add logic to see if the ball hits the bricks
+    }
+
+    // only edit if you would like to add more key functions
+    public void keyPressed(KeyEvent e)
+    {
+
+        if( e.getKeyCode()  == KeyEvent.VK_SPACE )
+        {
+            keys[0]=true;
+
+        }
+
+        if( e.getKeyCode()  == KeyEvent.VK_LEFT )
+        {
+            keys[1]=true;
+        }
+
+        if( e.getKeyCode()  == KeyEvent.VK_RIGHT )
+        {
+            keys[2]=true;
+        }
+        if(e.getKeyCode() == KeyEvent.VK_UP)
+        {
+            keys[3] = true;
+        }
+        if (e.getKeyCode() == KeyEvent.VK_DOWN)
+        {
+            keys[4] = true;
+        }
+    }
+
+    // do not edit anything from this point on!!!
+    public void keyTyped(KeyEvent e)
+    {
+        keyPressed( e );
+    }
+
+    public void keyReleased(KeyEvent e)	{ 	}
+
+    public void run()
+    {
+        try
+        {
+            while( true )
+            {
+                Thread.sleep( 10 );
+                repaint();
+            }
+        }
+        catch( Exception e )
+        {
+        }
+    }
 
 
 
@@ -167,46 +262,3 @@ public class Animation extends JPanel implements Runnable
 
 
 	}
-
-
-
-
-
-
-
-    public class Background extends JPanel
-    {
-
-
-        public void paintComponent( Graphics window )
-        {
-
-
-
-
-
-        }
-
-
-    }
-	
-	public void run()
-	{
-
-		try
-		{
-			while( true )
-			{	
-			   Thread.sleep(50);
-			   repaint();
-			}
-		}
-		catch( Exception e )
-		{
-			
-		}
-
-	}
-
-
-}

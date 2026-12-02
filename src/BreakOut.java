@@ -75,7 +75,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		// space is pressed
 		if(keys[0]) 
 		{
-			//what do you do here?		
+			//what do you do here?
 		}
 		// left arrow is pressed
 		if(keys[1]) 
