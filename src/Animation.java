@@ -11,11 +11,19 @@ public class Animation extends JPanel implements Runnable, KeyListener
     SuperPacMan_Maze structure= new SuperPacMan_Maze();
     private boolean[] keys;
     private Pacman a;
+    private Ghost g;
+    private Ghost q;
+    private Ghost l;
+    private Ghost c;
     public Animation()
 	{
 		setBackground(Color.WHITE);
         keys = new boolean[5];
-        a = new Pacman(15*48,19*48,24);
+        a = new Pacman(15*48,19*48,6);
+        g = new Ghost(14*48, 14*48, 48);
+        q = new Ghost(17*48, 14* 48, 48);
+        l = new Ghost(16*48, 14* 48, 48);
+        c = new Ghost(13*48, 14* 48, 48);
         addKeyListener( this );
         setFocusable( true );
         new Thread(this).start();
@@ -36,30 +44,6 @@ public class Animation extends JPanel implements Runnable, KeyListener
                 if(structure.getGrid()[i][y]=='w'){
                     window.setColor(Color.PINK);
                     window.fillRect((y)*48,(i)*48,48,48);
-                }
-                if(structure.getGrid()[i][y]=='q'){
-                    window.setColor(Color.ORANGE);
-                    Graphics2D g2 = (Graphics2D) window;
-                    Image img1 = Toolkit.getDefaultToolkit().getImage("OrangeGhost.png"); /*the image cannot be in the SRC folder*/
-                    g2.drawImage(img1, (y)*48 , (i)*48 , 40 , 60 , this);
-                }
-                if(structure.getGrid()[i][y]=='l') {
-                    window.setColor(Color.PINK);
-                    Graphics2D g2 = (Graphics2D) window;
-                    Image img1 = Toolkit.getDefaultToolkit().getImage("PinkGhost.png"); /*the image cannot be in the SRC folder*/
-                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
-                }
-                if(structure.getGrid()[i][y]=='g') {
-                    window.setColor(Color.RED);
-                    Graphics2D g2 = (Graphics2D) window;
-                    Image img1 = Toolkit.getDefaultToolkit().getImage("RedGhost.png"); /*the image cannot be in the SRC folder*/
-                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
-                }
-                if(structure.getGrid()[i][y]=='c') {
-                    window.setColor(Color.BLUE);
-                    Graphics2D g2 = (Graphics2D) window;
-                    Image img1 = Toolkit.getDefaultToolkit().getImage("BLueGhost.png"); /*the image cannot be in the SRC folder*/
-                    g2.drawImage(img1, (y) * 48, (i) * 48, 40, 60, this);
                 }
                 if(structure.getGrid()[i][y]=='.'){
                     window.setColor(Color.YELLOW);
@@ -135,7 +119,7 @@ public class Animation extends JPanel implements Runnable, KeyListener
 
         }
         // left arrow is pressed
-        if(keys[1] && structure.getGrid()[(a.getX()/48)-1][a.getY()] == '.')
+        if(keys[1])
         {
             //move the paddle left
             a.moveLeft();
@@ -158,11 +142,32 @@ public class Animation extends JPanel implements Runnable, KeyListener
             a.moveDOwn();
             keys[4] = false;
         }
+        g.move(structure.getGrid(),a.getX(),a.getY());
+       // l.move(structure.getGrid(),a.getX(),a.getY());
+      //  q.move(structure.getGrid(),a.getX(),a.getY());
+       // c.move(structure.getGrid(),a.getX(),a.getY());
         //step 1 - draw a Paddle
+        System.out.println(structure);
 
                     Graphics2D g2 = (Graphics2D) window;
                     Image img1 = Toolkit.getDefaultToolkit().getImage("PacMan.png"); /*the image cannot be in the SRC folder*/
                     g2.drawImage(img1, a.getX(),a.getY(), 40, 40, this);
+                    window.setColor(Color.RED);
+                    Graphics2D g3 = (Graphics2D) window;
+                    Image img2 = Toolkit.getDefaultToolkit().getImage("RedGhost.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img2, (g.getX()), g.getY(), 40, 60, this);
+                    window.setColor(Color.ORANGE);
+                    Graphics2D g4 = (Graphics2D) window;
+                    Image img3 = Toolkit.getDefaultToolkit().getImage("OrangeGhost.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img3, q.getX() , q.getY() , 40 , 60 , this);
+                    Graphics2D g5 = (Graphics2D) window;
+                    Image img4 = Toolkit.getDefaultToolkit().getImage("BLueGhost.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img4, c.getX() , c.getY() , 40 , 60 , this);
+                    Graphics2D g6 = (Graphics2D) window;
+                    Image img5 = Toolkit.getDefaultToolkit().getImage("PinkGhost.png"); /*the image cannot be in the SRC folder*/
+                    g2.drawImage(img5, l.getX() , l.getY() , 40 , 60 , this);
+
+
 
         //step 2 - draw a Ball
 
