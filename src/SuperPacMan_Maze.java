@@ -178,10 +178,22 @@ public class SuperPacMan_Maze {
                         grid[i][l-1] = t;
                         grid[i][c-l+1-1] = t;
                     }
-                    return;
+                    l = 200;
+                    i = 200;
                 }
             }
         }
+        char[] q = new char[] {'1','2','3','4','5','6','0','R','1','2','3','4','5','6','0','1','2','0'};
+        char[] W = new char[] {'7','8','9','7','7','8'};
+        char z = q[(int)(Math.random()*18)];
+        if(z == 'R') {
+             z = W[(int)(Math.random()*6)];
+        }
+        for (int i = 12; i < 18; i++)
+        {
+            grid[grid.length-2][i] = z;
+        }
+
     }
     private void placeKeys()
     {
