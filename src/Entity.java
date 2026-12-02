@@ -1,12 +1,15 @@
 import java.awt.*;
 public class Entity extends Canvas {
 
+
     private int x,y,speed;
+
 
     public Entity(int xx, int yy, int sspeed){
         x=xx;
         y=yy;
         speed = sspeed;
+
 
     }
     public Entity()
@@ -21,6 +24,7 @@ public class Entity extends Canvas {
         y = yy;
         speed = 1;
     }
+
 
     public int getX(){
         return x;
@@ -41,9 +45,11 @@ public class Entity extends Canvas {
         x=newx;
     }
 
+
     public Rectangle getBounds() {
         return new Rectangle(this.getX(), this.getY(), 40, 40);
     }
+
 
     public boolean intersects(Entity other) {
         Rectangle a = this.getBounds();
@@ -76,4 +82,31 @@ public class Entity extends Canvas {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+

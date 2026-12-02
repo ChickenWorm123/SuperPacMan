@@ -3,16 +3,20 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 
+
 public class GhostTracker {
+
 
     public enum Dir {
         UP(-1, 0), DOWN(1, 0), LEFT(0, -1), RIGHT(0, 1);
         final int dr, dc;
 
+
         Dir(int dr, int dc) {
             this.dr = dr;
             this.dc = dc;
         }
+
 
         Dir opposite() {
             return switch (this) {
@@ -24,10 +28,12 @@ public class GhostTracker {
         }
     }
 
+
     public static Dir chooseNextDirGreedy(char[][] grid, int r, int c, Dir currentDir, int targetR, int targetC) {
         Dir bestDir = null;
         int bestDist = Integer.MAX_VALUE;
         List<Dir> candidates = new ArrayList<>();
+
 
         for (Dir d : Dir.values()) {
             if (currentDir != null && d == currentDir.opposite()) continue;
@@ -43,6 +49,7 @@ public class GhostTracker {
             }
         }
 
+
         // Dead end fallback: allow reversing if trapped
         if (candidates.isEmpty() && currentDir != null) {
             Dir rev = currentDir.opposite();
@@ -51,9 +58,11 @@ public class GhostTracker {
             }
         }
 
+
         // Returns null if completely boxed in, preventing wall entry
         return bestDir;
     }
+
 
     // Use BFS when ghosts must navigate around long walls/U-turns
     public static Dir chooseNextDirBfs(char[][] grid, int startR, int startC, Dir currentDir, int targetR, int targetC) {
@@ -61,6 +70,7 @@ public class GhostTracker {
         boolean[][] visited = new boolean[rows][cols];
         Dir[][] firstMove = new Dir[rows][cols];
         Queue<int[]> q = new ArrayDeque<>();
+
 
         for (Dir d : Dir.values()) {
             if (currentDir != null && d == currentDir.opposite()) continue;
@@ -72,6 +82,7 @@ public class GhostTracker {
                 q.add(new int[]{nr, nc});
             }
         }
+
 
         while (!q.isEmpty()) {
             int[] curr = q.poll();
@@ -92,7 +103,10 @@ public class GhostTracker {
         return chooseNextDirGreedy(grid, startR, startC, currentDir, targetR, targetC);
     }
 
+
     private static boolean isWalkable(char[][] grid, int r, int c) {
-        return (r >= 0 && r < grid.length && c >= 0 && c < grid[0].length && grid[r][c] != 'H' && grid[r][c] != 'w');
+        return (r >= 0 && r < grid.length && c >= 0 && c < grid[0].length && grid[r][c] != 'H');
     }
 }
+
+

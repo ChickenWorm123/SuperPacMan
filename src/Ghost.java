@@ -1,10 +1,13 @@
 import java.awt.*;
 
+
 import java.awt.*;
 
+
 /*
- *	Complete the Paddle class.
+ *  Complete the Paddle class.
  */
+
 
 public class Ghost extends Entity
 {
@@ -19,7 +22,9 @@ public class Ghost extends Entity
         speed = sspeed;
         a = GhostTracker.Dir.LEFT;
 
+
     }
+
 
     public void move(char[][] v, int pR, int pC)
     {
@@ -32,36 +37,47 @@ public class Ghost extends Entity
         if (a != null)
         {
 
+
             setX(getX() + a.dc * speed);
             setY(getY() + a.dr * speed);
         }
+
+
     }
 
 
-//overidde paint to draw your Paddle
+
+
+    //overidde paint to draw your Paddle
     public void paint( Graphics window )
     {
         window.drawString("Paddle Class ", 50, 150 );
+
 
         //Draw the Paddle with graphics methods
         //or use an Image
 
 
+
+
         //PICK ONE -  YOU CANNOT DO BOTH!!!!
-		
-		
-		/*
-		window.setColor(Color.RED);
-		window.fillRect(getX(), getY(), getW(), getH());
-		window.setColor(Color.BLACK);
-		window.drawRect(getX(), getY(), getW(), getH());
-		*/
+
+
+      /*
+      window.setColor(Color.RED);
+      window.fillRect(getX(), getY(), getW(), getH());
+      window.setColor(Color.BLACK);
+      window.drawRect(getX(), getY(), getW(), getH());
+      */
+
 
         //Find an Image for your Paddle.
-		/*
-		Graphics2D g2 = (Graphics2D) window;
-    	Image img1 = Toolkit.getDefaultToolkit().getImage("paddle.png"); //use .gif or .png, you can choose the image
-    	g2.drawImage(img1, getX(), getY(), getW(), getH(), this);
-    	*/
+      /*
+      Graphics2D g2 = (Graphics2D) window;
+       Image img1 = Toolkit.getDefaultToolkit().getImage("paddle.png"); //use .gif or .png, you can choose the image
+       g2.drawImage(img1, getX(), getY(), getW(), getH(), this);
+       */
     }
 }
+
+

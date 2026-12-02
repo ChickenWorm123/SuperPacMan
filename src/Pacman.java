@@ -1,165 +1,170 @@
-import java.awt.*;
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Queue;
 
+
 public class Pacman extends Entity {
-    private int speed;
     private int score;
     private char[][] a;
     private static final int TILE_SIZE = 48;
+    private static final int TURN_SLACK = 16;   // how far off a lane he can be and still make the turn (max 23)
+
 
     public Pacman(int xx, int yy, int sspeed, char[][] v) {
-        super(xx, yy);
-        speed = sspeed;
+        super(xx, yy, sspeed);
         a = v;
     }
 
-    public void moveRight() {
-        int nextX = getX() + speed;
-        int rightEdge = nextX + TILE_SIZE - 1;
-        int topEdge = getY();
-        int bottomEdge = getY() + TILE_SIZE - 1;
 
-        if (isWalkable(a, topEdge / TILE_SIZE, rightEdge / TILE_SIZE) &&
-                isWalkable(a, bottomEdge / TILE_SIZE, rightEdge / TILE_SIZE)) {
-            setX(nextX);
-        }
+    // ---------- movement ----------
+
+
+    private boolean canMoveTo(int nx, int ny) {
+        if (nx < 0 || ny < 0) return false;
+        int right = nx + TILE_SIZE - 1;
+        int bottom = ny + TILE_SIZE - 1;
+        return isWalkable(a, ny / TILE_SIZE, nx / TILE_SIZE)
+                && isWalkable(a, ny / TILE_SIZE, right / TILE_SIZE)
+                && isWalkable(a, bottom / TILE_SIZE, nx / TILE_SIZE)
+                && isWalkable(a, bottom / TILE_SIZE, right / TILE_SIZE);
     }
 
-    public void moveLeft() {
-        int nextX = getX() - speed;
-        int leftEdge = nextX;
-        int topEdge = getY();
-        int bottomEdge = getY() + TILE_SIZE - 1;
 
-        if (leftEdge >= 0 &&
-                isWalkable(a, topEdge / TILE_SIZE, leftEdge / TILE_SIZE) &&
-                isWalkable(a, bottomEdge / TILE_SIZE, leftEdge / TILE_SIZE)) {
-            setX(nextX);
-        }
+    // nearest multiple of 48
+    private int nearestLane(int v) {
+        int off = v % TILE_SIZE;
+        return (off < TILE_SIZE / 2) ? v - off : v + (TILE_SIZE - off);
     }
 
-    public void moveUp() {
-        int nextY = getY() - speed;
-        int topEdge = nextY;
-        int leftEdge = getX();
-        int rightEdge = getX() + TILE_SIZE - 1;
 
-        if (topEdge >= 0 &&
-                isWalkable(a, topEdge / TILE_SIZE, leftEdge / TILE_SIZE) &&
-                isWalkable(a, topEdge / TILE_SIZE, rightEdge / TILE_SIZE)) {
-            setY(nextY);
+    // returns true only if he actually moved in the requested direction
+    private boolean tryMove(int dx, int dy) {
+        int x = getX();
+        int y = getY();
+
+
+        // line up with the nearest lane on the axis we are NOT moving along
+        int sx = x, sy = y;
+        if (dx != 0) {
+            sy = nearestLane(y);
+            if (Math.abs(sy - y) > TURN_SLACK) sy = y;
+        } else {
+            sx = nearestLane(x);
+            if (Math.abs(sx - x) > TURN_SLACK) sx = x;
         }
+
+
+        // first choice: move from the lined-up position (this is what lets him enter gaps)
+        if (canMoveTo(sx + dx, sy + dy)) {
+            setX(sx + dx);
+            setY(sy + dy);
+            return true;
+        }
+
+
+        // second choice: straight ahead from where he is (open areas)
+        if (canMoveTo(x + dx, y + dy)) {
+            setX(x + dx);
+            setY(y + dy);
+            return true;
+        }
+
+
+        return false;   // blocked: nothing changes
     }
 
-    public void moveDown() {
-        int nextY = getY() + speed;
-        int bottomEdge = nextY + TILE_SIZE - 1;
-        int leftEdge = getX();
-        int rightEdge = getX() + TILE_SIZE - 1;
 
-        if (isWalkable(a, bottomEdge / TILE_SIZE, leftEdge / TILE_SIZE) &&
-                isWalkable(a, bottomEdge / TILE_SIZE, rightEdge / TILE_SIZE)) {
-            setY(nextY);
-        }
-    }
+    public boolean moveRight() { return tryMove( getSpeed(), 0); }
+    public boolean moveLeft()  { return tryMove(-getSpeed(), 0); }
+    public boolean moveUp()    { return tryMove(0, -getSpeed()); }
+    public boolean moveDown()  { return tryMove(0,  getSpeed()); }
+
 
     public boolean isWalkable(char[][] grid, int r, int c) {
-        return r >= 0 && r < grid.length && c >= 0 && c < grid[0].length && grid[r][c] != 'H' && grid[r][c] != 'w';
+        return r >= 0 && r < grid.length
+                && c >= 0 && c < grid[0].length
+                && grid[r][c] != 'H'
+                && grid[r][c] != 'w';
     }
-    public void eat()
-    {
-        if(a[getY()/48][getX()/48] == '.') {
+
+
+    // ---------- eating ----------
+
+
+    public void eat() {
+        int row = (getY() + TILE_SIZE / 2) / TILE_SIZE;
+        int col = (getX() + TILE_SIZE / 2) / TILE_SIZE;
+        if (row < 0 || row >= a.length || col < 0 || col >= a[0].length) return;
+
+
+        char tile = a[row][col];
+
+
+        if (tile == '.') {
             score += 10;
-            a[getY()/48][getX()/48] = 's';
+            a[row][col] = 's';
         }
-        if(a[getY()/48][getX()/48] == '1')
-            score += 10;
-        if(a[getY()/48][getX()/48] == '2')
-            score += 10;
-        if(a[getY()/48][getX()/48] == '3')
-            score += 10;
-        if(a[getY()/48][getX()/48] == '4')
-            score += 10;
-        if(a[getY()/48][getX()/48] == '5')
-            score += 10;
-        if(a[getY()/48][getX()/48] == '6')
-            score += 10;
-        if(a[getY()/48][getX()/48] == '7')
-            score += 10;
-        if(a[getY()/48][getX()/48] == '8')
-            score += 10;
-        if(a[getY()/48][getX()/48] == '9')
-            score += 10;
-        if(a[getY()/48][getX()/48] == 'o')
-            score += 10;
-        if(a[getY()/48][getX()/48] == 'S')
-            score += 10;
-        if(a[getY()/48][getX()/48] == 'k') {
-                    a[getY()/48][getX()/48] = 's';
-                    bfs(getY()/48, getX()/48);
-                }
+        else if (tile == 'o' || tile == 'S') {
+            score += 50;
+            a[row][col] = 's';
+        }
+        else if (tile == 'k') {
+            bfs(row, col);
+        }
     }
-    public int getScore()
-    {
-        return score;
-    }
-    public void bfs(int r, int c)
-    {
+
+
+    // Finds the nearest door ('w') from the key and opens it
+    public void bfs(int r, int c) {
+        boolean[][] visited = new boolean[a.length][a[0].length];
         Queue<Integer> q = new LinkedList<>();
         q.add(r);
         q.add(c);
-        char[][] s = new char[a.length][];
-        for (int i = 0; i < a.length; i++) {
-            s[i] = Arrays.copyOf(a[i], a[i].length);
-        }
+        visited[r][c] = true;
 
-        while (!q.isEmpty())
-        {
 
-             r = q.remove();
-             c = q.remove();
-            if(r >= 0 && r < a.length && c >= 0 && c < a[0].length && s[r][c] != 'H')
-            {
-                if (s[r][c] == 'w')
-                {
-                    a[r][c] = 's';
-                    return;
+        a[r][c] = 's';   // consume the key
+
+
+        int[][] dirs = {{0, -1}, {0, 1}, {1, 0}, {-1, 0}};
+
+
+        while (!q.isEmpty()) {
+            r = q.remove();
+            c = q.remove();
+
+
+            for (int[] d : dirs) {
+                int nr = r + d[0];
+                int nc = c + d[1];
+
+
+                if (nr >= 0 && nr < a.length && nc >= 0 && nc < a[0].length
+                        && !visited[nr][nc] && a[nr][nc] != 'H') {
+                    visited[nr][nc] = true;
+
+
+                    if (a[nr][nc] == 'w') {
+                        a[nr][nc] = 's';
+                        return;
+                    }
+                    q.add(nr);
+                    q.add(nc);
                 }
-                s[r][c] = 'H';
-                q.add(r); q.add(c-1);
-                q.add(r); q.add(c+1);
-                q.add(r+1); q.add(c);
-                q.add(r-1); q.add(c);
-
             }
         }
     }
-//overidde paint to draw your Paddle
-	public void paint( Graphics window )
-	{
-		window.drawString("Paddle Class ", 50, 150 );
 
-		//Draw the Paddle with graphics methods
-		//or use an Image
-		
-		
-		//PICK ONE -  YOU CANNOT DO BOTH!!!!
-		
-		
-		/*
-		window.setColor(Color.RED);
-		window.fillRect(getX(), getY(), getW(), getH());
-		window.setColor(Color.BLACK);
-		window.drawRect(getX(), getY(), getW(), getH());
-		*/
 
-		//Find an Image for your Paddle.
-		/*
-		Graphics2D g2 = (Graphics2D) window;
-    	Image img1 = Toolkit.getDefaultToolkit().getImage("paddle.png"); //use .gif or .png, you can choose the image
-    	g2.drawImage(img1, getX(), getY(), getW(), getH(), this);
-    	*/
-	}
+    // ---------- score ----------
+
+
+    public int getScore() {
+        return score;
+    }
+
+
+    public void addScore(int pts) {
+        score += pts;
+    }
 }
+
