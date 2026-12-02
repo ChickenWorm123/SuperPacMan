@@ -23,15 +23,18 @@ public class Ghost extends Entity
 
     public void move(char[][] v, int pR, int pC)
     {
-        GhostTracker.Dir nextDir = GhostTracker.chooseNextDirBfs(v, getX()/48, getY()/48, a, pR/48, pC/48);
-     if (nextDir != null)
-     {
+        if(getX() % 48 == 0 && getY() % 48 == 0) {
+            GhostTracker.Dir nextDir = GhostTracker.chooseNextDirBfs(v, getY() / 48, getX() / 48, a, pC/ 48, pR / 48);
+            if (nextDir != null) {
+                a = nextDir;
+            }
+        }
+        if (a != null)
+        {
 
-         a = nextDir;
-         System.out.println(a);
-         setX(getX() + nextDir.dr);
-         setY(getY() + nextDir.dc);
-     }
+            setX(getX() + a.dc * speed);
+            setY(getY() + a.dr * speed);
+        }
     }
 
 

@@ -41,10 +41,14 @@ public class Entity extends Canvas {
         x=newx;
     }
 
-    public boolean intersects(Entity other){
-        Rectangle a = new Rectangle(getX(), getY());
-        Rectangle b = new Rectangle(other.getX(), other.getY());
-        return a.intersects(b);
+    public Rectangle getBounds() {
+        return new Rectangle(this.getX(), this.getY(), 40, 40);
+    }
+
+    public boolean intersects(Entity other) {
+        Rectangle a = this.getBounds();
+        Rectangle b = other.getBounds();
+        return b.intersects(a);
     }
 
 

@@ -1,62 +1,133 @@
 import java.awt.*;
+import java.util.LinkedList;
+import java.util.Queue;
 
-/*
- *	Complete the Paddle class.
- */
- 
-public class Pacman extends Entity
-{
-	private int speed; // a paddle has to have a speed to make it move
-	SuperPacMan_Maze a;
-	public Pacman(int xx, int yy, int sspeed)
-	{
-		//write the code for the Paddle constructor
-		//must have a super constructor call
-		//super call must be first
+public class Pacman extends Entity {
+    private int speed;
+    private int score;
+    private char[][] a;
+    private static final int TILE_SIZE = 48;
+
+    public Pacman(int xx, int yy, int sspeed, char[][] v) {
         super(xx, yy);
         speed = sspeed;
-
-	}
-	
-	public void moveLeft()
-	{
-	  //use the Brick set and get methods
-	  if(getX() - speed >= 0)
-	    setX( getX() - speed );
-	  
-	  // add the code to keep the paddle from going off the screen to the left.
-	  
-	}
-
-	public void moveRight()
-	{
-	  //use the Brick set and get methods
-
-	  //add code to move to the right
-     if(getX() + speed <= 1500)
-        setX( getX() + speed );
-	  // keep the paddle from going off the screen to the right.
-	}
-    public void moveUp()
-    {
-        //use the Brick set and get methods
-
-        //add code to move to the right
-        if(getY() - speed >= 0)
-            setY( getY() - speed );
-        // keep the paddle from going off the screen to the right.
-    }
-    public void moveDOwn()
-    {
-        //use the Brick set and get methods
-
-        //add code to move to the right
-        if(getY() + speed <= 1900)
-            setY( getY() + speed );
-        // keep the paddle from going off the screen to the right.
+        a = v;
     }
 
-    //overidde paint to draw your Paddle
+    public void moveRight() {
+        int nextX = getX() + speed;
+        int rightEdge = nextX + TILE_SIZE - 1;
+        int topEdge = getY();
+        int bottomEdge = getY() + TILE_SIZE - 1;
+
+        if (isWalkable(a, topEdge / TILE_SIZE, rightEdge / TILE_SIZE) &&
+                isWalkable(a, bottomEdge / TILE_SIZE, rightEdge / TILE_SIZE)) {
+            setX(nextX);
+        }
+    }
+
+    public void moveLeft() {
+        int nextX = getX() - speed;
+        int leftEdge = nextX;
+        int topEdge = getY();
+        int bottomEdge = getY() + TILE_SIZE - 1;
+
+        if (leftEdge >= 0 &&
+                isWalkable(a, topEdge / TILE_SIZE, leftEdge / TILE_SIZE) &&
+                isWalkable(a, bottomEdge / TILE_SIZE, leftEdge / TILE_SIZE)) {
+            setX(nextX);
+        }
+    }
+
+    public void moveUp() {
+        int nextY = getY() - speed;
+        int topEdge = nextY;
+        int leftEdge = getX();
+        int rightEdge = getX() + TILE_SIZE - 1;
+
+        if (topEdge >= 0 &&
+                isWalkable(a, topEdge / TILE_SIZE, leftEdge / TILE_SIZE) &&
+                isWalkable(a, topEdge / TILE_SIZE, rightEdge / TILE_SIZE)) {
+            setY(nextY);
+        }
+    }
+
+    public void moveDown() {
+        int nextY = getY() + speed;
+        int bottomEdge = nextY + TILE_SIZE - 1;
+        int leftEdge = getX();
+        int rightEdge = getX() + TILE_SIZE - 1;
+
+        if (isWalkable(a, bottomEdge / TILE_SIZE, leftEdge / TILE_SIZE) &&
+                isWalkable(a, bottomEdge / TILE_SIZE, rightEdge / TILE_SIZE)) {
+            setY(nextY);
+        }
+    }
+
+    public boolean isWalkable(char[][] grid, int r, int c) {
+        return r >= 0 && r < grid.length && c >= 0 && c < grid[0].length && grid[r][c] != 'H' && grid[r][c] != 'w';
+    }
+    public void eat()
+    {
+        if(a[getY()/48][getX()/48] == '.') {
+            score += 10;
+            a[getY()/48][getX()/48] = 's';
+        }
+        if(a[getY()/48][getX()/48] == '1')
+            score += 10;
+        if(a[getY()/48][getX()/48] == '2')
+            score += 10;
+        if(a[getY()/48][getX()/48] == '3')
+            score += 10;
+        if(a[getY()/48][getX()/48] == '4')
+            score += 10;
+        if(a[getY()/48][getX()/48] == '5')
+            score += 10;
+        if(a[getY()/48][getX()/48] == '6')
+            score += 10;
+        if(a[getY()/48][getX()/48] == '7')
+            score += 10;
+        if(a[getY()/48][getX()/48] == '8')
+            score += 10;
+        if(a[getY()/48][getX()/48] == '9')
+            score += 10;
+        if(a[getY()/48][getX()/48] == 'o')
+            score += 10;
+        if(a[getY()/48][getX()/48] == 'S')
+            score += 10;
+        if(a[getY()/48][getX()/48] == 'k') {
+                    bfs(getY()/48, getX()/48);
+                }
+    }
+    public int getScore()
+    {
+        return score;
+    }
+    public void bfs(int r, int c)
+    {
+        Queue<Integer> q = new LinkedList<>();
+        q.add(r);
+        q.add(c);
+        while (!q.isEmpty())
+        {
+             r = q.remove();
+             c = q.remove();
+            if(r >= 0 && r < a.length && c >= 0 && c < a[0].length && a[r][c] != 'H')
+            {
+                if (a[r][c] == 'w')
+                {
+                    a[r][c] = 's';
+                    return;
+                }
+                q.add(r); q.add(c-1);
+                q.add(r); q.add(c+1);
+                q.add(r+1); q.add(c);
+                q.add(r-1); q.add(c);
+
+            }
+        }
+    }
+//overidde paint to draw your Paddle
 	public void paint( Graphics window )
 	{
 		window.drawString("Paddle Class ", 50, 150 );
