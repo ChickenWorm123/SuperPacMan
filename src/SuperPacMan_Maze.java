@@ -6,7 +6,7 @@ public class SuperPacMan_Maze {
     private static final int c = 31;
 
     // Tile characters
-    private static final char w = '0';
+    private static final char w = 'H';
     private static final char d = '.';
     private static final char p = 'o';
     private static final char s = 'S';
