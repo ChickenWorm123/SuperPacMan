@@ -22,7 +22,7 @@ public class Animation extends JPanel implements Runnable, KeyListener
 	{
 		setBackground(Color.WHITE);
         keys = new boolean[5];
-        a = new Pacman(15*48,19*48,6, structure.getGrid());
+        a = new Pacman(15*48,19*48,12, structure.getGrid());
         g = new Ghost(14*48, 14*48, 2);
         q = new Ghost(17*48, 14* 48, 1);
         l = new Ghost(16*48, 14* 48, 2);

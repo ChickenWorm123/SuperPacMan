@@ -93,6 +93,6 @@ public class GhostTracker {
     }
 
     private static boolean isWalkable(char[][] grid, int r, int c) {
-        return (r >= 0 && r < grid.length && c >= 0 && c < grid[0].length && grid[r][c] != 'H');
+        return (r >= 0 && r < grid.length && c >= 0 && c < grid[0].length && grid[r][c] != 'H' && grid[r][c] != 'w');
     }
 }

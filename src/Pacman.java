@@ -1,4 +1,5 @@
 import java.awt.*;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -96,6 +97,7 @@ public class Pacman extends Entity {
         if(a[getY()/48][getX()/48] == 'S')
             score += 10;
         if(a[getY()/48][getX()/48] == 'k') {
+                    a[getY()/48][getX()/48] = 's';
                     bfs(getY()/48, getX()/48);
                 }
     }
@@ -108,17 +110,24 @@ public class Pacman extends Entity {
         Queue<Integer> q = new LinkedList<>();
         q.add(r);
         q.add(c);
+        char[][] s = new char[a.length][];
+        for (int i = 0; i < a.length; i++) {
+            s[i] = Arrays.copyOf(a[i], a[i].length);
+        }
+
         while (!q.isEmpty())
         {
+
              r = q.remove();
              c = q.remove();
-            if(r >= 0 && r < a.length && c >= 0 && c < a[0].length && a[r][c] != 'H')
+            if(r >= 0 && r < a.length && c >= 0 && c < a[0].length && s[r][c] != 'H')
             {
-                if (a[r][c] == 'w')
+                if (s[r][c] == 'w')
                 {
                     a[r][c] = 's';
                     return;
                 }
+                s[r][c] = 'H';
                 q.add(r); q.add(c-1);
                 q.add(r); q.add(c+1);
                 q.add(r+1); q.add(c);
