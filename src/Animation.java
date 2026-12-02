@@ -24,7 +24,7 @@ public class Animation extends JPanel implements Runnable
 
         for(int i=0; i<structure.getR(); i+=1){
             for(int y=0; y<structure.getC(); y+=1){
-                if(structure.getGrid()[i][y]=='0'){
+                if(structure.getGrid()[i][y]=='H'){
                     window.fillRect((y)*48, (i)*48,48,48);
                 }
                 if(structure.getGrid()[i][y]=='p'){

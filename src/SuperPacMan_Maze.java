@@ -189,11 +189,40 @@ public class SuperPacMan_Maze {
         if(z == 'R') {
              z = W[(int)(Math.random()*6)];
         }
-        for (int i = 12; i < 18; i++)
+        for (int i = 12; i < 19; i++)
         {
             grid[grid.length-2][i] = z;
         }
-
+        int times = 0;
+        while (times < 6)
+        {
+            z = q[(int)(Math.random()*18)];
+            if(z == 'R') {
+                z = W[(int)(Math.random()*6)];
+            }
+            int row = (int)(Math.random()*28)+1;
+            int col = (int)(Math.random()*15)+1;
+            if (grid[row][col] == d)
+            {
+                grid[row][col] = z;
+                times++;
+            }
+        }
+        times = 0;
+        while (times < 6)
+        {
+            z = q[(int)(Math.random()*18)];
+            if(z == 'R') {
+                z = W[(int)(Math.random()*6)];
+            }
+            int row = (int)(Math.random()*28)+1;
+            int col = (int)(Math.random()*15)+16;
+            if (grid[row][col] == d)
+            {
+                grid[row][col] = z;
+                times++;
+            }
+        }
     }
     private void placeKeys()
     {
