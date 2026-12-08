@@ -2,9 +2,7 @@ import java.awt.Graphics;
 import java.awt.Color;
 import javax.swing.*;
 import java.awt.*;
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
+
 
 
 public class Animation extends JPanel implements Runnable
@@ -171,49 +169,7 @@ public class Animation extends JPanel implements Runnable
 	}
 
 
-    public static class MoveWithKeyListener extends JPanel implements KeyListener {
-        private int x = 1500;
-        private int y = 1800;
-        private final int SPEED = 10;
 
-        public MoveWithKeyListener() {
-            setFocusable(true);
-            addKeyListener(this);
-        }
-
-        @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
-            g.setColor(Color.GREEN);
-            g.fillRect(x, y, 40, 40);
-        }
-
-        @Override
-        public void keyPressed(KeyEvent e) {
-            int key = e.getKeyCode();
-
-            if (key == KeyEvent.VK_LEFT)  x -= SPEED;
-            if (key == KeyEvent.VK_RIGHT) x += SPEED;
-            if (key == KeyEvent.VK_UP)    y -= SPEED;
-            if (key == KeyEvent.VK_DOWN)  y += SPEED;
-
-            repaint(); // Redraws the panel with the updated coordinates
-        }
-
-        @Override
-        public void keyReleased(KeyEvent e) {}
-
-        @Override
-        public void keyTyped(KeyEvent e) {}
-
-        public static void main(String[] args) {
-            JFrame frame = new JFrame("Move Object");
-            frame.add(new MoveWithKeyListener());
-            frame.setSize(1500, 1800);
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setVisible(true);
-        }
-    }
 
 
 
